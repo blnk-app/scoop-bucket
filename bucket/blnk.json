@@ -1,0 +1,43 @@
+{
+    "version": "0.1.0-beta.17",
+    "description": "Fast screenshots with markup and screen recording for Windows",
+    "homepage": "https://blnkapp.com",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://blnkapp.com"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/blnk-app/blnk/releases/download/v0.1.0-beta.17/blnk_0.1.0-beta.17_x64-setup.exe#/dl.7z",
+            "hash": "300ebc9931a081ae797f1bb1cdef545bab3c31601849a99782eed34ae6dbe303"
+        },
+        "arm64": {
+            "url": "https://github.com/blnk-app/blnk/releases/download/v0.1.0-beta.17/blnk_0.1.0-beta.17_arm64-setup.exe#/dl.7z",
+            "hash": "83f5e354cb0f8345c9de5ccf2b29ef67063702d1835a8028156c4d88ff40c0c4"
+        }
+    },
+    "installer": {
+        "script": "Remove-Item \"$dir\\`$*\", \"$dir\\uninstall.exe\" -Recurse -Force -ErrorAction SilentlyContinue"
+    },
+    "shortcuts": [
+        [
+            "blnk.exe",
+            "BLNK"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/blnk-app/blnk/releases",
+        "jsonpath": "$[0].tag_name",
+        "regex": "v([\\w.-]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/blnk-app/blnk/releases/download/v$version/blnk_$version_x64-setup.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/blnk-app/blnk/releases/download/v$version/blnk_$version_arm64-setup.exe#/dl.7z"
+            }
+        }
+    }
+}
